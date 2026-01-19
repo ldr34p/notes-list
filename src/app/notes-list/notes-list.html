@@ -1,0 +1,52 @@
+<div class="page">
+  <header class="header">
+    <h1>Notes List</h1>
+  </header>
+
+  <section class="card">
+    <h2>Add a note</h2>
+
+    <p class="error" *ngIf="errorMsg">{{ errorMsg }}</p>
+
+    <div class="form">
+      <label>
+        Title
+        <input [(ngModel)]="title" placeholder="Note title">
+      </label>
+
+      <label class="full">
+        Note text
+        <textarea [(ngModel)]="text" rows="4" placeholder="Note text"></textarea>
+      </label>
+
+      <div class="actions">
+        <button (click)="addNote()">Add</button>
+        <button class="danger" (click)="clearAll()" [disabled]="!title && !text">
+          Clear all
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Overview</h2>
+    <div><b>Total notes:</b> {{ totalCount }}</div>
+  </section>
+
+  <section class="card empty" *ngIf="notes.length === 0">
+    <h2>No notes yet</h2>
+    <p>Create your first note.</p>
+  </section>
+
+  <section class="grid" *ngIf="notes.length > 0">
+    <article class="note" *ngFor="let note of notes; trackBy: trackById">
+      <div class="note-head">
+        <h3 class="note-title">{{ note.title }}</h3>
+        <button class="danger small" (click)="deleteNote(note.id)">Delete</button>
+      </div>
+
+      <div class="note-date">{{ formatDate(note.createdAt) }}</div>
+      <div class="note-text">{{ note.text }}</div>
+    </article>
+  </section>
+</div>
